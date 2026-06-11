@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+.git/
+.gitignore
+*.md
+.vscode/
+.idea/
+venv/
+.venv/
+staticfiles/
+media/
+db.sqlite3
+n8n/

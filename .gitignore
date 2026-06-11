@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Django
+*.log
+db.sqlite3
+staticfiles/
+media/
+
+# Entorno
+.env
+
+# IDEs
+.vscode/
+.idea/
+
+# n8n (datos locales si se monta fuera del volumen)
+n8n/data/

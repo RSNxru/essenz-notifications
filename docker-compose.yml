@@ -1,0 +1,97 @@
+name: essenz-notifications
+
+services:
+  # ----------------------------------------------------------
+  # Redis — message broker de Celery y backend de resultados
+  # ----------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: essenz_notifications_redis
+    restart: unless-stopped
+    ports:
+      # Expuesto al host para inspección con redis-cli / RedisInsight (solo dev)
+      - "6379:6379"
+    volumes:
+      - essenz_notifications_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ----------------------------------------------------------
+  # Django — API de notificaciones
+  # ----------------------------------------------------------
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: essenz_notifications_web
+    restart: unless-stopped
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      # Hot-reload: el código del host se monta dentro del contenedor
+      - .:/app
+    ports:
+      # 8001 en el host para no chocar con essenz-auth (8000)
+      - "8001:8000"
+    env_file:
+      - .env
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  # ----------------------------------------------------------
+  # Celery — worker que procesa las notificaciones en segundo plano
+  # (misma imagen que web; solo cambia el comando)
+  # ----------------------------------------------------------
+  celery_worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: essenz_notifications_celery
+    restart: unless-stopped
+    command: celery -A config worker --loglevel=info
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      redis:
+        condition: service_healthy
+      web:
+        # Espera a que web aplique las migraciones antes de consumir tareas
+        condition: service_started
+
+  # ----------------------------------------------------------
+  # n8n — orquestador de flujos, con el nodo comunitario
+  # n8n-nodes-opencode instalado automáticamente al arrancar
+  # (ver n8n/Dockerfile y n8n/docker-entrypoint-custom.sh)
+  # ----------------------------------------------------------
+  n8n:
+    build:
+      context: ./n8n
+      dockerfile: Dockerfile
+    container_name: essenz_notifications_n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+      - GENERIC_TIMEZONE=America/Mexico_City
+      # Permite cargar nodos comunitarios desde ~/.n8n/nodes
+      - N8N_COMMUNITY_PACKAGES_ENABLED=true
+      # Evita el aviso de cookie segura al usar http en local
+      - N8N_SECURE_COOKIE=false
+    volumes:
+      # Persiste credenciales, workflows y el nodo comunitario instalado
+      - essenz_notifications_n8n_data:/home/node/.n8n
+
+volumes:
+  essenz_notifications_redis_data:
+  essenz_notifications_n8n_data:

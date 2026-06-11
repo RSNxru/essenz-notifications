@@ -1,0 +1,50 @@
+<svg width="860" height="500" viewBox="0 0 860 500" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="flecha" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="20" width="820" height="460" rx="12" fill="#fafaf8" stroke="#d3d1c7"/>
+  <text x="40" y="52" font-size="15" font-weight="600" fill="#444441">Red interna de Docker — essenz-notifications</text>
+
+  <rect x="40" y="80" width="180" height="80" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="130" y="113" font-size="14" font-weight="600" fill="#085041" text-anchor="middle">web (Django)</text>
+  <text x="130" y="134" font-size="12" fill="#0f6e56" text-anchor="middle">API · host:8001 → 8000</text>
+
+  <rect x="320" y="80" width="180" height="80" rx="8" fill="#eeedfe" stroke="#534ab7"/>
+  <text x="410" y="113" font-size="14" font-weight="600" fill="#3c3489" text-anchor="middle">redis</text>
+  <text x="410" y="134" font-size="12" fill="#534ab7" text-anchor="middle">cola «notifications» · :6379</text>
+
+  <rect x="600" y="80" width="200" height="80" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="700" y="113" font-size="14" font-weight="600" fill="#085041" text-anchor="middle">celery_worker</text>
+  <text x="700" y="134" font-size="12" fill="#0f6e56" text-anchor="middle">misma imagen que web</text>
+
+  <line x1="220" y1="120" x2="318" y2="120" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#flecha)"/>
+  <text x="269" y="110" font-size="11" fill="#5f5e5a" text-anchor="middle">encola</text>
+
+  <line x1="500" y1="120" x2="598" y2="120" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#flecha)"/>
+  <text x="549" y="110" font-size="11" fill="#5f5e5a" text-anchor="middle">consume</text>
+
+  <rect x="600" y="220" width="200" height="120" rx="8" fill="#faeeda" stroke="#854f0b"/>
+  <text x="700" y="248" font-size="14" font-weight="600" fill="#633806" text-anchor="middle">Canales de salida</text>
+  <text x="700" y="272" font-size="12" fill="#854f0b" text-anchor="middle">email (SMTP) · telegram</text>
+  <text x="700" y="292" font-size="12" fill="#854f0b" text-anchor="middle">discord · whatsapp</text>
+  <text x="700" y="318" font-size="11" fill="#854f0b" text-anchor="middle">registry: channels/</text>
+
+  <line x1="700" y1="160" x2="700" y2="218" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#flecha)"/>
+  <text x="712" y="194" font-size="11" fill="#5f5e5a">send()</text>
+
+  <rect x="40" y="220" width="180" height="120" rx="8" fill="#fbeaf0" stroke="#993556"/>
+  <text x="130" y="252" font-size="14" font-weight="600" fill="#72243e" text-anchor="middle">n8n (custom)</text>
+  <text x="130" y="276" font-size="12" fill="#993556" text-anchor="middle">webhook essenz-events</text>
+  <text x="130" y="296" font-size="12" fill="#993556" text-anchor="middle">nodo OpenCode</text>
+  <text x="130" y="320" font-size="11" fill="#993556" text-anchor="middle">host:5678</text>
+
+  <line x1="130" y1="160" x2="130" y2="218" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#flecha)"/>
+  <text x="142" y="194" font-size="11" fill="#5f5e5a">eventos (vía worker)</text>
+
+  <rect x="40" y="390" width="760" height="62" rx="8" fill="#f1efe8" stroke="#b4b2a9"/>
+  <text x="60" y="416" font-size="12" font-weight="600" fill="#444441">Persistencia</text>
+  <text x="60" y="438" font-size="12" fill="#5f5e5a">db.sqlite3 (host, notificaciones) · volumen redis_data (cola) · volumen n8n_data (workflows + nodo compilado)</text>
+</svg>

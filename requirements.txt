@@ -1,0 +1,22 @@
+# --- Core ---
+Django==5.2.3
+djangorestframework==3.16.0
+
+# --- Tareas asíncronas (Celery + Redis como broker/backend) ---
+celery==5.5.3
+redis==6.2.0
+
+# --- Configuración por variables de entorno ---
+django-environ==0.12.0
+
+# --- HTTP saliente (Telegram, Discord, WhatsApp, webhooks de n8n) ---
+requests==2.32.4
+
+# --- Documentación viva (OpenAPI 3 / Swagger) ---
+drf-spectacular==0.28.0
+
+# --- CORS ---
+django-cors-headers==4.7.0
+
+# --- Servidor WSGI (también usado en dev dentro de Docker si se desea) ---
+gunicorn==23.0.0
